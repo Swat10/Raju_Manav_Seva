@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raju Manav Seva – Compassionate Patient Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:     #0a7c6e;
+      --teal-lt:  #0fa492;
+      --gold:     #d4a74a;
+      --cream:    #fdf8f2;
+      --warm:     #f5ede0;
+      --dark:     #1a2b28;
+      --mid:      #3d5450;
+      --muted:    #7a9490;
+      --white:    #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(253,248,242,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(10,124,110,0.12);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo .emblem {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 20px;
+    }
+    .nav-logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--dark);
+      line-height: 1.15;
+    }
+    .nav-logo span { font-size: 0.7rem; color: var(--muted); font-weight: 400; letter-spacing: 0.06em; }
+    .nav-cta {
+      display: flex; gap: 10px; align-items: center;
+    }
+    .nav-cta a {
+      text-decoration: none; font-size: 0.85rem; font-weight: 600;
+      padding: 10px 22px; border-radius: 50px;
+      transition: all 0.25s;
+    }
+    .btn-outline {
+      border: 1.5px solid var(--teal); color: var(--teal);
+    }
+    .btn-outline:hover { background: var(--teal); color: white; }
+    .btn-solid {
+      background: var(--gold); color: var(--dark);
+    }
+    .btn-solid:hover { background: #c49338; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 0;
+      padding-top: 80px;
+    }
+    .hero-text {
+      padding: 80px 6% 80px 8%;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(10,124,110,0.1); border: 1px solid rgba(10,124,110,0.25);
+      border-radius: 50px; padding: 6px 16px;
+      font-size: 0.75rem; font-weight: 600; color: var(--teal);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: inline-block; animation: pulse 2s infinite; }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--dark); margin-bottom: 20px;
+    }
+    .hero h2 em { color: var(--teal); font-style: normal; }
+    .hero p {
+      font-size: 1.05rem; line-height: 1.75; color: var(--mid);
+      max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-actions a {
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      padding: 14px 30px; border-radius: 50px; transition: all 0.25s;
+    }
+    .cta-primary {
+      background: var(--teal); color: white;
+      box-shadow: 0 8px 30px rgba(10,124,110,0.35);
+    }
+    .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(10,124,110,0.4); }
+    .cta-secondary {
+      border: 1.5px solid var(--dark); color: var(--dark);
+    }
+    .cta-secondary:hover { background: var(--dark); color: white; }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      padding-top: 32px; border-top: 1px solid rgba(10,124,110,0.15);
+    }
+    .stat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--teal);
+    }
+    .stat p { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+    .hero-visual {
+      position: relative; height: 100vh; overflow: hidden;
+      background: linear-gradient(160deg, var(--teal) 0%, var(--teal-lt) 60%, var(--gold) 100%);
+      animation: fadeIn 1s ease both 0.3s;
+    }
+    .hero-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      mix-blend-mode: multiply; opacity: 0.55;
+    }
+    .hero-visual-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(10,124,110,0.85) 0%, rgba(15,164,146,0.6) 60%, rgba(212,167,74,0.7) 100%);
+    }
+    .hero-card {
+      position: absolute; bottom: 40px; left: 40px; right: 40px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px; padding: 24px 28px;
+      color: white;
+    }
+    .hero-card p { font-size: 0.8rem; opacity: 0.8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.07em; }
+    .hero-card h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+    .hero-card .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .hero-card .tag {
+      background: rgba(255,255,255,0.2); border-radius: 50px;
+      padding: 4px 14px; font-size: 0.72rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* ── SERVICES ── */
+    .section { padding: 90px 8%; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 900;
+      color: var(--dark); line-height: 1.2;
+    }
+    .section-header p { color: var(--muted); max-width: 540px; margin: 14px auto 0; line-height: 1.7; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: white; border-radius: 20px;
+      padding: 36px 30px;
+      border: 1px solid rgba(10,124,110,0.1);
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(10,124,110,0.12); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: rgba(10,124,110,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── EQUIPMENT ── */
+    .equipment-section {
+      background: var(--dark);
+      padding: 90px 8%;
+    }
+    .equipment-section .section-header h2 { color: white; }
+    .equipment-section .section-tag { color: var(--gold); }
+    .equipment-section .section-header p { color: rgba(255,255,255,0.5); }
+
+    .equipment-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .eq-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 28px 20px;
+      text-align: center; transition: all 0.3s;
+      cursor: default;
+    }
+    .eq-card:hover {
+      background: rgba(10,124,110,0.3);
+      border-color: var(--teal-lt);
+      transform: translateY(-4px);
+    }
+    .eq-card .eq-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+    .eq-card p { color: rgba(255,255,255,0.85); font-size: 0.88rem; font-weight: 500; }
+
+    /* ── WHY US ── */
+    .why-section {
+      padding: 90px 8%;
+      background: var(--warm);
+    }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+    .why-image-wrap {
+      position: relative; border-radius: 28px; overflow: hidden;
+      height: 480px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
+    }
+    .why-image-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.6; mix-blend-mode: multiply;
+    }
+    .why-badge {
+      position: absolute; top: 28px; right: 28px;
+      background: var(--gold); color: var(--dark);
+      border-radius: 16px; padding: 16px 22px;
+      text-align: center;
+    }
+    .why-badge strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; display: block;
+    }
+    .why-badge span { font-size: 0.72rem; font-weight: 600; }
+    .why-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 2.5vw, 2.5rem); font-weight: 900;
+      color: var(--dark); margin-bottom: 20px; line-height: 1.2;
+    }
+    .why-text p { color: var(--mid); line-height: 1.75; margin-bottom: 32px; }
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .why-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: white; border-radius: 14px; padding: 16px 20px;
+      border: 1px solid rgba(10,124,110,0.1);
+    }
+    .why-list li .check {
+      width: 28px; height: 28px; min-width: 28px;
+      border-radius: 50%; background: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 13px; margin-top: 1px;
+    }
+    .why-list li p { font-size: 0.9rem; color: var(--mid); line-height: 1.6; margin: 0; }
+    .why-list li strong { color: var(--dark); display: block; margin-bottom: 2px; font-size: 0.95rem; }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      padding: 90px 8%;
+      text-align: center;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-lt) 100%);
+      position: relative; overflow: hidden;
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute; width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      top: -150px; right: -100px;
+    }
+    .contact-section::after {
+      content: '';
+      position: absolute; width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: -80px; left: 60px;
+    }
+    .contact-section .section-tag { color: var(--gold); }
+    .contact-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+      color: white; margin-bottom: 14px;
+    }
+    .contact-section p { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 48px; line-height: 1.7; }
+
+    .contact-cards {
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 24px; padding: 36px 40px;
+      color: white; text-decoration: none;
+      transition: all 0.3s; min-width: 240px;
+    }
+    .contact-card:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateY(-4px);
+    }
+    .contact-card .icon { font-size: 36px; margin-bottom: 14px; display: block; }
+    .contact-card p { font-size: 0.78rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .contact-card strong { font-size: 1.25rem; font-weight: 700; display: block; }
+
+    .call-now-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--gold); color: var(--dark);
+      text-decoration: none; font-weight: 700; font-size: 1.1rem;
+      padding: 18px 48px; border-radius: 50px;
+      margin-top: 40px; transition: all 0.3s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      position: relative; z-index: 1;
+    }
+    .call-now-btn:hover { transform: scale(1.04); background: #c49338; }
+    .call-now-btn .phone-anim { animation: ring 1.5s ease infinite; display: inline-block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 30px 8%;
+      font-size: 0.82rem; line-height: 1.7;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+    @keyframes ring {
+      0%, 100% { transform: rotate(0deg); }
+      20%       { transform: rotate(-20deg); }
+      40%       { transform: rotate(20deg); }
+      60%       { transform: rotate(-10deg); }
+      80%       { transform: rotate(10deg); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { height: 50vh; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-image-wrap { height: 320px; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 14px 5%; }
+      .nav-cta .btn-outline { display: none; }
+      .hero-text { padding: 50px 5%; }
+      .section { padding: 60px 5%; }
+      .equipment-section { padding: 60px 5%; }
+      .why-section { padding: 60px 5%; }
+      .contact-section { padding: 60px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="emblem">🏥</div>
+    <div>
+      <h1>Raju Manav Seva</h1>
+      <span>Patient Care Services</span>
+    </div>
+  </div>
+  <div class="nav-cta">
+    <a href="#services" class="btn-outline">Our Services</a>
+    <a href="tel:+919076119850" class="btn-solid">📞 Call Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span></span> Trusted Care, Right at Home</div>
+    <h2>Care That Comes <em>To You</em> — With Compassion</h2>
+    <p>Raju Manav Seva provides trained nurses, certified caretakers, and premium medical equipment so your loved ones receive hospital-quality care in the comfort of home.</p>
+    <div class="hero-actions">
+      <a href="tel:+919076119850" class="cta-primary">📞 Call +91 90761 19850</a>
+      <a href="#services" class="cta-secondary">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>500+</h3><p>Patients Served</p></div>
+      <div class="stat"><h3>24/7</h3><p>Round-the-Clock Care</p></div>
+      <div class="stat"><h3>100%</h3><p>Certified Staff</p></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- Patient care image from Unsplash (free to use) -->
+    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=900&q=80" alt="Caring nurse assisting elderly patient" />
+    <div class="hero-visual-overlay"></div>
+    <div class="hero-card">
+      <p>Our Promise</p>
+      <h4>"Every patient deserves dignity, comfort, and expert care."</h4>
+      <div class="tags">
+        <span class="tag">Trained Nurses</span>
+        <span class="tag">Certified Staff</span>
+        <span class="tag">Medical Equipment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <span class="section-tag">★ What We Offer</span>
+    <h2>Comprehensive Care Services</h2>
+    <p>From skilled nursing to daily assistance, we provide a full spectrum of patient care tailored to every individual's needs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">👩‍⚕️</div>
+      <h3>Trained Nurses</h3>
+      <p>Experienced nurses for post-operative care, wound dressing, medication administration, and health monitoring at home.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤲</div>
+      <h3>Certified Caretakers</h3>
+      <p>Compassionate attendants who assist with bathing, grooming, mobility, and day-to-day personal care with full dignity.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <h3>Post-Surgical Care</h3>
+      <p>Specialized care during recovery following surgeries — monitoring vitals, wound management, and therapy support.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👴</div>
+      <h3>Elderly Care</h3>
+      <p>Dedicated support for senior patients requiring consistent medical attention, companionship, and comfort.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>24/7 Home Care</h3>
+      <p>Day and night care shifts available so your family is never without professional support when needed most.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>Physiotherapy Support</h3>
+      <p>Coordination with physiotherapists for rehabilitation exercises and mobility improvement at the patient's home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment-section" id="equipment">
+  <div class="section-header">
+    <span class="section-tag">★ Equipment Rental</span>
+    <h2 style="color:white;">Medical Equipment<br/>on Rent or Sale</h2>
+    <p>Quality medical equipment delivered to your doorstep — clean, sanitised, and ready to use.</p>
+  </div>
+  <div class="equipment-grid">
+    <div class="eq-card"><span class="eq-icon">🛏️</span><p>Medical Beds</p></div>
+    <div class="eq-card"><span class="eq-icon">🫀</span><p>Patient Monitors</p></div>
+    <div class="eq-card"><span class="eq-icon">🫁</span><p>Oxygen Cylinders</p></div>
+    <div class="eq-card"><span class="eq-icon">♿</span><p>Wheelchairs</p></div>
+    <div class="eq-card"><span class="eq-icon">🩹</span><p>IV Stands</p></div>
+    <div class="eq-card"><span class="eq-icon">💊</span><p>Nebulizers</p></div>
+    <div class="eq-card"><span class="eq-icon">🩻</span><p>Walking Aids</p></div>
+    <div class="eq-card"><span class="eq-icon">🔬</span><p>Suction Machines</p></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="why-grid">
+    <div class="why-image-wrap">
+      <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=80" alt="Nurse providing caring support to patient" />
+      <div class="why-badge">
+        <strong>10+</strong>
+        <span>Years of<br/>Trusted Service</span>
+      </div>
+    </div>
+    <div class="why-text">
+      <span class="section-tag">★ Why Choose Us</span>
+      <h2>Healthcare With Heart, Expertise With Empathy</h2>
+      <p>We understand how stressful it can be to care for a loved one. That's why Raju Manav Seva brings professional healthcare and genuine compassion straight to your home.</p>
+      <ul class="why-list">
+        <li>
+          <div class="check">✓</div>
+          <div><strong>Certified & Background-Verified Staff</strong><p>Every nurse and caretaker is thoroughly trained, verified, and screened before joining our team.</p></div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div><strong>Flexible Shifts — 8hr, 12hr, 24hr</strong><p>Choose care shifts that match your schedule and patient requirements, day or night.</p></div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div><strong>Quick Deployment</strong><p>We can have a trained caretaker or nurse at your home within hours of your call.</p></div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div><strong>Affordable & Transparent Pricing</strong><p>No hidden charges. Clear, honest pricing that fits your family's budget.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <span class="section-tag">★ Get In Touch</span>
+  <h2>Ready to Arrange Care<br/>for Your Loved One?</h2>
+  <p>One call is all it takes. Our team is available around the clock to understand your needs and match you with the right caregiver.</p>
+
+  <div class="contact-cards">
+    <a href="tel:+919076119850" class="contact-card">
+      <span class="icon">📞</span>
+      <p>Call Us Directly</p>
+      <strong>+91 90761 19850</strong>
+    </a>
+    <div class="contact-card">
+      <span class="icon">🕐</span>
+      <p>We're Available</p>
+      <strong>24 Hours, 7 Days</strong>
+    </div>
+    <div class="contact-card">
+      <span class="icon">📍</span>
+      <p>Service Area</p>
+      <strong>Home Visits Available</strong>
+    </div>
+  </div>
+
+  <a href="tel:+919076119850" class="call-now-btn">
+    <span class="phone-anim">📱</span> Call Now — +91 90761 19850
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 <span>Raju Manav Seva</span>. All rights reserved.</p>
+  <p>Compassionate Patient Care | Trained Nurses | Medical Equipment on Rent</p>
+  <p style="margin-top:8px;">📞 <a href="tel:+919076119850" style="color:var(--gold); text-decoration:none;">+91 90761 19850</a></p>
+</footer>
+
+</body>
+</html>

@@ -7,15 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --teal:     #0a7c6e;
-      --teal-lt:  #0fa492;
-      --gold:     #d4a74a;
-      --cream:    #fdf8f2;
-      --warm:     #f5ede0;
-      --dark:     #1a2b28;
-      --mid:      #3d5450;
-      --muted:    #7a9490;
-      --white:    #ffffff;
+      --teal:    #0a7c6e;
+      --teal-lt: #0fa492;
+      --gold:    #d4a74a;
+      --cream:   #fdf8f2;
+      --warm:    #f5ede0;
+      --dark:    #1a2b28;
+      --mid:     #3d5450;
+      --muted:   #7a9490;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -31,12 +30,7 @@
       border-bottom: 1px solid rgba(10,124,110,0.12);
     }
     .nav-logo { display: flex; align-items: center; gap: 12px; }
-    .nav-logo .emblem {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal), var(--teal-lt));
-      display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 20px;
-    }
+    .nav-logo .emblem { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--teal-lt)); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; }
     .nav-logo h1 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); line-height: 1.15; }
     .nav-logo span { font-size: 0.7rem; color: var(--muted); font-weight: 400; letter-spacing: 0.06em; }
     .nav-cta { display: flex; gap: 10px; align-items: center; }
@@ -49,13 +43,7 @@
     /* HERO */
     .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-top: 80px; }
     .hero-text { padding: 80px 6% 80px 8%; animation: fadeUp 0.9s ease both; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(10,124,110,0.1); border: 1px solid rgba(10,124,110,0.25);
-      border-radius: 50px; padding: 6px 16px;
-      font-size: 0.75rem; font-weight: 600; color: var(--teal);
-      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px;
-    }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(10,124,110,0.1); border: 1px solid rgba(10,124,110,0.25); border-radius: 50px; padding: 6px 16px; font-size: 0.75rem; font-weight: 600; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px; }
     .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); display: inline-block; animation: pulse 2s infinite; }
     .hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 900; line-height: 1.1; color: var(--dark); margin-bottom: 20px; }
     .hero h2 em { color: var(--teal); font-style: normal; }
@@ -72,11 +60,7 @@
     .hero-visual { position: relative; height: 100vh; overflow: hidden; background: linear-gradient(160deg, var(--teal) 0%, var(--teal-lt) 60%, var(--gold) 100%); }
     .hero-visual img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; opacity: 0.55; }
     .hero-visual-overlay { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(10,124,110,0.85) 0%, rgba(15,164,146,0.6) 60%, rgba(212,167,74,0.7) 100%); }
-    .hero-card {
-      position: absolute; bottom: 40px; left: 40px; right: 40px;
-      background: rgba(255,255,255,0.15); backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 24px 28px; color: white;
-    }
+    .hero-card { position: absolute; bottom: 40px; left: 40px; right: 40px; background: rgba(255,255,255,0.15); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 24px 28px; color: white; }
     .hero-card p { font-size: 0.8rem; opacity: 0.8; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.07em; }
     .hero-card h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
     .hero-card .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -103,18 +87,13 @@
     .equipment-section .section-tag { color: var(--gold); }
     .equipment-section .section-header p { color: rgba(255,255,255,0.5); }
     .equipment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .eq-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 20px; overflow: hidden;
-      transition: all 0.3s; cursor: default;
-    }
-    .eq-card:hover { transform: translateY(-6px); border-color: var(--teal-lt); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
-    .eq-img-wrap { width: 100%; height: 180px; overflow: hidden; position: relative; }
-    .eq-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; filter: brightness(0.85); }
-    .eq-card:hover .eq-img-wrap img { transform: scale(1.07); filter: brightness(1); }
+    .eq-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; transition: all 0.3s; cursor: default; }
+    .eq-card:hover { transform: translateY(-6px); border-color: var(--teal-lt); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .eq-img-wrap { width: 100%; height: 200px; overflow: hidden; }
+    .eq-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; filter: brightness(0.9); }
+    .eq-card:hover .eq-img-wrap img { transform: scale(1.07); filter: brightness(1.05); }
     .eq-info { padding: 18px 20px 22px; }
-    .eq-info p { color: rgba(255,255,255,0.9); font-size: 0.95rem; font-weight: 600; }
+    .eq-info p { color: rgba(255,255,255,0.95); font-size: 0.95rem; font-weight: 600; }
     .eq-info span { color: rgba(255,255,255,0.45); font-size: 0.75rem; display: block; margin-top: 4px; }
 
     /* WHY US */
@@ -148,33 +127,17 @@
     .contact-card strong { font-size: 1.25rem; font-weight: 700; display: block; }
     .call-now-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--gold); color: var(--dark); text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 18px 48px; border-radius: 50px; margin-top: 40px; transition: all 0.3s; box-shadow: 0 10px 40px rgba(0,0,0,0.2); position: relative; z-index: 1; }
     .call-now-btn:hover { transform: scale(1.04); background: #c49338; }
-    .call-now-btn .phone-anim { animation: ring 1.5s ease infinite; display: inline-block; }
+    .phone-anim { animation: ring 1.5s ease infinite; display: inline-block; }
 
-    /* FOOTER */
     footer { background: var(--dark); color: rgba(255,255,255,0.5); text-align: center; padding: 30px 8%; font-size: 0.82rem; line-height: 1.7; }
     footer span { color: var(--gold); }
 
-    /* ANIMATIONS */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
     @keyframes ring { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-20deg); } 40% { transform: rotate(20deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } }
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-visual { height: 50vh; }
-      .why-grid { grid-template-columns: 1fr; }
-      .why-image-wrap { height: 320px; }
-    }
-    @media (max-width: 600px) {
-      nav { padding: 14px 5%; }
-      .nav-cta .btn-outline { display: none; }
-      .hero-text { padding: 50px 5%; }
-      .section { padding: 60px 5%; }
-      .equipment-section, .why-section, .contact-section { padding: 60px 5%; }
-      .equipment-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-visual { height: 50vh; } .why-grid { grid-template-columns: 1fr; } .why-image-wrap { height: 320px; } }
+    @media (max-width: 600px) { nav { padding: 14px 5%; } .nav-cta .btn-outline { display: none; } .hero-text { padding: 50px 5%; } .section, .equipment-section, .why-section, .contact-section { padding: 60px 5%; } .equipment-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -233,40 +196,16 @@
     <p>From skilled nursing to daily assistance, we provide a full spectrum of patient care tailored to every individual's needs.</p>
   </div>
   <div class="services-grid">
-    <div class="service-card">
-      <div class="service-icon">👩‍⚕️</div>
-      <h3>Trained Nurses</h3>
-      <p>Experienced nurses for post-operative care, wound dressing, medication administration, and health monitoring at home.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🤲</div>
-      <h3>Certified Caretakers</h3>
-      <p>Compassionate attendants who assist with bathing, grooming, mobility, and day-to-day personal care with full dignity.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🩺</div>
-      <h3>Post-Surgical Care</h3>
-      <p>Specialized care during recovery following surgeries — monitoring vitals, wound management, and therapy support.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">👴</div>
-      <h3>Elderly Care</h3>
-      <p>Dedicated support for senior patients requiring consistent medical attention, companionship, and comfort.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">🏠</div>
-      <h3>24/7 Home Care</h3>
-      <p>Day and night care shifts available so your family is never without professional support when needed most.</p>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">📋</div>
-      <h3>Physiotherapy Support</h3>
-      <p>Coordination with physiotherapists for rehabilitation exercises and mobility improvement at the patient's home.</p>
-    </div>
+    <div class="service-card"><div class="service-icon">👩‍⚕️</div><h3>Trained Nurses</h3><p>Experienced nurses for post-operative care, wound dressing, medication administration, and health monitoring at home.</p></div>
+    <div class="service-card"><div class="service-icon">🤲</div><h3>Certified Caretakers</h3><p>Compassionate attendants who assist with bathing, grooming, mobility, and day-to-day personal care with full dignity.</p></div>
+    <div class="service-card"><div class="service-icon">🩺</div><h3>Post-Surgical Care</h3><p>Specialized care during recovery following surgeries — monitoring vitals, wound management, and therapy support.</p></div>
+    <div class="service-card"><div class="service-icon">👴</div><h3>Elderly Care</h3><p>Dedicated support for senior patients requiring consistent medical attention, companionship, and comfort.</p></div>
+    <div class="service-card"><div class="service-icon">🏠</div><h3>24/7 Home Care</h3><p>Day and night care shifts available so your family is never without professional support when needed most.</p></div>
+    <div class="service-card"><div class="service-icon">📋</div><h3>Physiotherapy Support</h3><p>Coordination with physiotherapists for rehabilitation exercises and mobility improvement at the patient's home.</p></div>
   </div>
 </section>
 
-<!-- EQUIPMENT -->
+<!-- EQUIPMENT with YOUR CUSTOM IMAGES -->
 <section class="equipment-section" id="equipment">
   <div class="section-header">
     <span class="section-tag">★ Equipment Rental</span>
@@ -276,66 +215,48 @@
   <div class="equipment-grid">
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&q=80" alt="Medical Hospital Bed" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/bed.png" alt="Medical Hospital Bed" /></div>
       <div class="eq-info"><p>Medical Beds</p><span>Adjustable & reclining hospital beds</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=600&q=80" alt="Patient Monitor" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/monitor.png" alt="Patient Monitor" /></div>
       <div class="eq-info"><p>Patient Monitors</p><span>ECG, SpO2 & vitals monitoring</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80" alt="Oxygen Cylinder" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/oxygen.png" alt="Oxygen Cylinder" /></div>
       <div class="eq-info"><p>Oxygen Cylinders</p><span>Medical grade oxygen supply</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80" alt="Wheelchair" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/wheelchair.png" alt="Wheelchair" /></div>
       <div class="eq-info"><p>Wheelchairs</p><span>Standard & reclining wheelchairs</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=600&q=80" alt="IV Stand" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/iv_stand.png" alt="IV Stand" /></div>
       <div class="eq-info"><p>IV Stands</p><span>Drip & infusion support stands</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?w=600&q=80" alt="Nebulizer" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/nebulizer.png" alt="Nebulizer" /></div>
       <div class="eq-info"><p>Nebulizers</p><span>Respiratory therapy at home</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&q=80" alt="Walking Aid" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/walking.png" alt="Walking Aid" /></div>
       <div class="eq-info"><p>Walking Aids</p><span>Walkers, crutches & canes</span></div>
     </div>
 
     <div class="eq-card">
-      <div class="eq-img-wrap">
-        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&q=80" alt="Suction Machine" />
-      </div>
+      <div class="eq-img-wrap"><img src="images/suction.png" alt="Suction Machine" /></div>
       <div class="eq-info"><p>Suction Machines</p><span>Portable airway suction devices</span></div>
     </div>
 
   </div>
-
-  <!-- Call CTA inside equipment section -->
   <div style="text-align:center; margin-top: 56px;">
-    <a href="tel:+919076119850" class="call-now-btn" style="background: var(--gold);">
+    <a href="tel:+919076119850" class="call-now-btn">
       <span class="phone-anim">📱</span> Enquire About Equipment — +91 90761 19850
     </a>
   </div>
@@ -345,36 +266,21 @@
 <section class="why-section" id="about">
   <div class="why-grid">
     <div class="why-image-wrap">
-      <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=80" alt="Nurse providing caring support to patient" />
-      <div class="why-badge">
-        <strong>10+</strong>
-        <span>Years of<br/>Trusted Service</span>
-      </div>
+      <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=800&q=80" alt="Nurse providing caring support" />
+      <div class="why-badge"><strong>10+</strong><span>Years of<br/>Trusted Service</span></div>
     </div>
     <div class="why-text">
       <span class="section-tag">★ Why Choose Us</span>
       <h2>Healthcare With Heart, Expertise With Empathy</h2>
       <p>We understand how stressful it can be to care for a loved one. That's why Raju Manav Seva brings professional healthcare and genuine compassion straight to your home.</p>
       <ul class="why-list">
-        <li>
-          <div class="check">✓</div>
-          <div><strong>Certified & Background-Verified Staff</strong><p>Every nurse and caretaker is thoroughly trained, verified, and screened before joining our team.</p></div>
-        </li>
-        <li>
-          <div class="check">✓</div>
-          <div><strong>Flexible Shifts — 8hr, 12hr, 24hr</strong><p>Choose care shifts that match your schedule and patient requirements, day or night.</p></div>
-        </li>
-        <li>
-          <div class="check">✓</div>
-          <div><strong>Quick Deployment</strong><p>We can have a trained caretaker or nurse at your home within hours of your call.</p></div>
-        </li>
-        <li>
-          <div class="check">✓</div>
-          <div><strong>Affordable & Transparent Pricing</strong><p>No hidden charges. Clear, honest pricing that fits your family's budget.</p></div>
-        </li>
+        <li><div class="check">✓</div><div><strong>Certified & Background-Verified Staff</strong><p>Every nurse and caretaker is thoroughly trained, verified, and screened before joining our team.</p></div></li>
+        <li><div class="check">✓</div><div><strong>Flexible Shifts — 8hr, 12hr, 24hr</strong><p>Choose care shifts that match your schedule and patient requirements, day or night.</p></div></li>
+        <li><div class="check">✓</div><div><strong>Quick Deployment</strong><p>We can have a trained caretaker or nurse at your home within hours of your call.</p></div></li>
+        <li><div class="check">✓</div><div><strong>Affordable & Transparent Pricing</strong><p>No hidden charges. Clear, honest pricing that fits your family's budget.</p></div></li>
       </ul>
       <div style="margin-top: 32px;">
-        <a href="tel:+919076119850" style="display:inline-flex; align-items:center; gap:10px; background:var(--teal); color:white; text-decoration:none; font-weight:700; font-size:0.95rem; padding:14px 30px; border-radius:50px; transition:all 0.25s;" onmouseover="this.style.background='#085f54'" onmouseout="this.style.background='var(--teal)'">
+        <a href="tel:+919076119850" style="display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:white;text-decoration:none;font-weight:700;font-size:0.95rem;padding:14px 30px;border-radius:50px;transition:all 0.25s;">
           📞 Call Now — +91 90761 19850
         </a>
       </div>
@@ -409,11 +315,10 @@
   </a>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <p>&copy; 2025 <span>Raju Manav Seva</span>. All rights reserved.</p>
   <p>Compassionate Patient Care | Trained Nurses | Medical Equipment on Rent</p>
-  <p style="margin-top:8px;">📞 <a href="tel:+919076119850" style="color:var(--gold); text-decoration:none;">+91 90761 19850</a></p>
+  <p style="margin-top:8px;">📞 <a href="tel:+919076119850" style="color:var(--gold);text-decoration:none;">+91 90761 19850</a></p>
 </footer>
 
 </body>
